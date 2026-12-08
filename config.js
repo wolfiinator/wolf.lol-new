@@ -4,15 +4,6 @@
 window.CONFIG = {
   name: "furnam !",
 
-  // Small icons/emoji shown in the pill next to your name (hover for tooltip)
-  badges: [
-    { icon: "👑", tip: "Owner" },
-    { icon: "🛡️", tip: "Verified" },
-    { icon: "</>", tip: "Developer" },
-    { icon: "⚒️", tip: "Builder" },
-    { icon: "🦊", tip: "Fox" }
-  ],
-
   // Bio lines cycle with a typewriter effect
   bio: [
     "the best oat.",
@@ -21,7 +12,7 @@ window.CONFIG = {
   ],
 
   // Accent colour (glow, borders, particles)
-  accent: "#f59e0b",
+  accent: "#f97316",
 
   splashText: "welcome!",
   volume: 0.3,
@@ -38,13 +29,6 @@ window.CONFIG = {
   // 1) Join https://discord.gg/lanyard  2) paste your numeric Discord user ID here.
   // Leave "" to hide the widget.
   discordId: "",
-
-  // Content of the "More" button panel (leave [] to hide the button)
-  more: [
-    { title: "location", text: "somewhere cozy" },
-    { title: "likes", text: "oats, cats, late nights" },
-    { title: "status", text: "probably online" }
-  ],
 
   // Particle effect: "embers" floating up
   particles: true,
