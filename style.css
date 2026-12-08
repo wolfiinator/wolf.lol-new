@@ -1,0 +1,188 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #8b5cf6;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --card-bg: rgba(15, 15, 20, 0.55);
+  --card-border: rgba(255, 255, 255, 0.12);
+}
+
+html, body {
+  height: 100%;
+  background: #000;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- Background ---------- */
+#bg-video, #bg-image, #overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#bg-video { object-fit: cover; z-index: -3; }
+#bg-image {
+  z-index: -3;
+  background: #0b0b10 center / cover no-repeat;
+  display: none;
+}
+#bg-image.show { display: block; }
+#overlay { z-index: -2; background: rgba(0, 0, 0, 0.45); }
+
+/* ---------- Splash ---------- */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  cursor: pointer;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#splash.gone { opacity: 0; visibility: hidden; }
+#splash-text {
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  text-transform: lowercase;
+  color: var(--muted);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+/* ---------- Card ---------- */
+#card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 440px);
+  max-height: 94vh;
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+  padding-bottom: 28px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  scrollbar-width: none;
+}
+#card::-webkit-scrollbar { display: none; }
+#card.hidden { opacity: 0; transform: translate(-50%, -46%); pointer-events: none; }
+
+#banner {
+  height: 130px;
+  background: linear-gradient(135deg, var(--accent), #1e1b4b) center / cover no-repeat;
+  border-radius: 20px 20px 0 0;
+}
+
+#pfp {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: -56px auto 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(15, 15, 20, 0.9);
+  background: #18181b;
+  position: relative;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+#name {
+  margin-top: 14px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+#name .badge { margin-left: 6px; font-size: 1.1rem; vertical-align: middle; }
+
+#bio {
+  margin: 8px 28px 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+#bio.typing::after {
+  content: "|";
+  margin-left: 2px;
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Links ---------- */
+#links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px 24px 0;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.link:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent);
+}
+.link img { width: 18px; height: 18px; }
+.link.icon-only { padding: 11px; }
+
+#views {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+#views:empty { display: none; }
+
+/* ---------- Music ---------- */
+#music-bar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.8s ease;
+}
+#music-bar.hidden { opacity: 0; pointer-events: none; }
+#mute-btn {
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+#volume {
+  width: 90px;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  #volume { width: 64px; }
+  #name { font-size: 1.5rem; }
+}
