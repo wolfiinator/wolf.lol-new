@@ -3,16 +3,16 @@
 // ============================================================
 window.CONFIG = {
   // Shown as the page title and the big name on the card
-  name: "YourName",
+  name: "furnam !",
 
   // Optional emoji/badge after your name (leave "" for none)
-  badge: "✨",
+  badge: "",
 
-  // Bio text. If you give several lines, they cycle with a typewriter effect.
+  // Bio lines cycle with a typewriter effect
   bio: [
-    "welcome to my page",
-    "i make things on the internet",
-    "thanks for stopping by"
+    "the best oat.",
+    "love you all :)",
+    "thanks for visiting!"
   ],
 
   // Accent colour (glow, hover borders, volume slider)
@@ -29,12 +29,12 @@ window.CONFIG = {
 
   // Links. "icon" is a Simple Icons slug (https://simpleicons.org),
   // e.g. discord, x, github, youtube, instagram, twitch, tiktok, spotify, steam
-  // Set iconOnly: true to show just the icon without a label.
+  // iconOnly: true shows just the round icon button (guns.lol style).
   links: [
-    { label: "Discord",   url: "https://discord.com/users/YOUR_ID",       icon: "discord" },
-    { label: "GitHub",    url: "https://github.com/YOUR_USERNAME",        icon: "github" },
-    { label: "Twitter/X", url: "https://x.com/YOUR_USERNAME",             icon: "x" },
-    { label: "YouTube",   url: "https://youtube.com/@YOUR_USERNAME",      icon: "youtube" },
-    { label: "Instagram", url: "https://instagram.com/YOUR_USERNAME",     icon: "instagram" }
+    { label: "Discord",   url: "https://discord.com/users/YOUR_ID",   icon: "discord",   iconOnly: true },
+    { label: "GitHub",    url: "https://github.com/YOUR_USERNAME",    icon: "github",    iconOnly: true },
+    { label: "Twitter/X", url: "https://x.com/YOUR_USERNAME",         icon: "x",         iconOnly: true },
+    { label: "YouTube",   url: "https://youtube.com/@YOUR_USERNAME",  icon: "youtube",   iconOnly: true },
+    { label: "Instagram", url: "https://instagram.com/YOUR_USERNAME", icon: "instagram", iconOnly: true }
   ]
 };
