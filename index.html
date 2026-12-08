@@ -7,7 +7,7 @@
   <meta property="og:title" content="Profile" />
   <meta property="og:image" content="assets/pfp.png" />
   <link rel="icon" href="assets/pfp.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <!-- Click-to-enter splash (also lets audio/video autoplay) -->
@@ -38,7 +38,16 @@
     <source src="assets/music.mp3" type="audio/mpeg" />
   </audio>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <!-- Safety net: the splash still opens even if script.js fails to load -->
+  <script>
+    document.getElementById("splash").addEventListener("click", function () {
+      this.classList.add("gone");
+      var c = document.getElementById("card");
+      if (c) c.classList.remove("hidden");
+    });
+  </script>
+
+  <script src="config.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
