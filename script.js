@@ -6,7 +6,7 @@
   const splash = $("splash"), card = $("card"), musicBar = $("music-bar");
   const music = $("music"), video = $("bg-video"), bgImage = $("bg-image");
   const volume = $("volume"), muteBtn = $("mute-btn");
-  const accent = C.accent || "#f59e0b";
+  const accent = C.accent || "#f97316";
 
   // ---------- Basic setup ----------
   document.title = C.name || "Profile";
@@ -14,16 +14,6 @@
   $("splash-text").textContent = C.splashText || "click to enter";
   $("name").textContent = C.name || "";
   $("name").dataset.text = C.name || "";
-
-  // ---------- Badges ----------
-  (C.badges || []).forEach((b, k) => {
-    const s = document.createElement("span");
-    s.className = "b";
-    s.style.setProperty("--k", k);
-    s.textContent = b.icon;
-    s.title = b.tip || "";
-    $("badges").append(s);
-  });
 
   // ---------- Images / background fallbacks ----------
   const pfp = $("pfp");
@@ -80,23 +70,6 @@
     };
     requestAnimationFrame(step);
   }
-
-  // ---------- More panel ----------
-  const moreBtn = $("more-btn"), panel = $("more-panel");
-  if (!(C.more || []).length) moreBtn.style.display = "none";
-  (C.more || []).forEach((m) => {
-    const li = document.createElement("li");
-    const b = document.createElement("b");
-    b.textContent = m.title;
-    li.append(b, document.createTextNode(m.text));
-    $("more-list").append(li);
-  });
-  moreBtn.addEventListener("click", () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    moreBtn.setAttribute("aria-expanded", String(open));
-    moreBtn.textContent = open ? "Less" : "More";
-  });
 
   // ---------- Discord widget (Lanyard) ----------
   const stColors = { online: "#22c55e", idle: "#f59e0b", dnd: "#ef4444", offline: "#6b7280" };
