@@ -19,7 +19,7 @@ window.CONFIG = {
   accent: "#8b5cf6",
 
   // Text on the click-to-enter screen
-  splashText: "click to enter",
+  splashText: "welcome!",
 
   // Starting music volume (0 to 1)
   volume: 0.3,
