@@ -19,9 +19,9 @@
   --font: "Minecraftia", "Press Start 2P", ui-monospace, monospace;
 }
 
+html { background: #000; }
 html, body {
   height: 100%;
-  background: #000;
   color: var(--text);
   font-family: var(--font);
   -webkit-font-smoothing: none;
@@ -34,22 +34,22 @@ button, input { font-family: inherit; }
 #bg-video, #bg-image, #overlay, #embers {
   position: fixed; inset: 0; width: 100%; height: 100%;
 }
-#bg-video { object-fit: cover; z-index: -4; animation: drift 40s ease-in-out infinite alternate; }
+#bg-video { object-fit: cover; z-index: 0; animation: drift 40s ease-in-out infinite alternate; }
 #bg-image {
-  z-index: -4; display: none;
+  z-index: 0; display: none;
   background: #0b0b10 center / cover no-repeat;
   animation: drift 40s ease-in-out infinite alternate;
 }
 #bg-image.show { display: block; }
 @keyframes drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
 #overlay {
-  z-index: -3;
+  z-index: 1;
   background: radial-gradient(ellipse at center, rgba(0,0,0,.15) 0%, rgba(0,0,0,.7) 100%);
 }
-#embers { z-index: -2; pointer-events: none; }
+#embers { z-index: 2; pointer-events: none; }
 
 #cursor-glow {
-  position: fixed; left: 0; top: 0; z-index: -1;
+  position: fixed; left: 0; top: 0; z-index: 3;
   width: 420px; height: 420px; margin: -210px 0 0 -210px;
   border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
@@ -88,6 +88,7 @@ button, input { font-family: inherit; }
   transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.8,.2,1);
   scrollbar-width: none;
   isolation: isolate;
+  z-index: 4;
 }
 #card::-webkit-scrollbar { display: none; }
 #card.hidden { opacity: 0; transform: translate(-50%, -44%) scale(.96); pointer-events: none; }
@@ -253,7 +254,7 @@ button, input { font-family: inherit; }
 
 /* ---------- Music ---------- */
 #music-bar {
-  position: fixed; right: 16px; bottom: 16px;
+  position: fixed; right: 16px; bottom: 16px; z-index: 5;
   display: flex; align-items: center; gap: 8px; padding: 8px 12px;
   background: var(--glass); border: 1px solid var(--glass-border);
   border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
