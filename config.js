@@ -38,5 +38,35 @@ window.CONFIG = {
     { label: "Spotify",   url: "https://open.spotify.com/user/31lez5xyleoiud5hvbqgt5mgfwzq", icon: "spotify", iconOnly: true },
     { label: "TikTok",    url: "https://tiktok.com/@c0smicc2",  icon: "tiktok",    iconOnly: true },
     { label: "YouTube",   url: "https://youtube.com/@1dextorr", icon: "youtube",   iconOnly: true }
+  ],
+
+  // "more" page. Each category becomes a tab; each item becomes a chip with an
+  // image + description. Put images in assets/interests/ (image is optional).
+  interests: [
+    {
+      category: "Movies/Shows",
+      items: [
+        { title: "Beastars", image: "assets/interests/beastars.jpg",
+          desc: "In this anthropomorphic world, gentle wolf Legoshi struggles with instinct, identity, and love after a classmate's murder deepens the divide between carnivores and herbivores at Cherryton Academy." },
+        { title: "Fantastic Mr. Fox", image: "assets/interests/fantastic-mr-fox.jpg",
+          desc: "A clever fox returns to stealing from three ruthless farmers, pulling his family and entire animal community into a stylish, hilarious underground survival heist." }
+      ]
+    },
+    {
+      category: "Characters",
+      items: [
+        { title: "Legoshi (Beastars)", image: "assets/interests/beastars.jpg",
+          desc: "Legoshi is quiet, gentle, and intense in a way that feels real. His story about self-control and identity makes him one of the most memorable characters in Beastars." }
+      ]
+    },
+    {
+      category: "VR",
+      items: [
+        { title: "VRChat", image: "assets/interests/vrchat.jpg",
+          desc: "A social virtual reality platform where users interact through custom 3D avatars in user-created worlds." },
+        { title: "ChilloutVR", image: "assets/interests/chilloutvr.jpg",
+          desc: "A social sandbox game enabling players and content creators to create, share and explore content in a massive multiplayer metaverse." }
+      ]
+    }
   ]
 };
