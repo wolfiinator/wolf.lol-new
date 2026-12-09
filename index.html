@@ -8,7 +8,84 @@
   <meta property="og:image" content="assets/pfp.png" />
   <link rel="icon" href="assets/pfp.png" />
   <link rel="stylesheet" href="style.css?v=4" />
-  <link rel="stylesheet" href="more.css?v=1" />
+  <style>
+/* ---------- "more" button (top-right of profile card) ---------- */
+#more-btn {
+  position: absolute; top: 16px; right: 18px; z-index: 2;
+  height: 30px; padding: 0 14px; border-radius: 999px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.35);
+  color: var(--text); font-size: 0.62rem; cursor: pointer;
+  transition: transform 0.2s cubic-bezier(.3,1.6,.5,1), background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+#more-btn:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+#more-btn:active { transform: scale(.94); }
+
+/* card steps aside while the more page is open */
+#card.away { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------- More page ---------- */
+#more {
+  position: fixed; top: 50%; left: 50%; z-index: 4;
+  width: min(94vw, 760px); max-height: 94vh; overflow: hidden auto;
+  transform: translate(-50%, -50%);
+  padding: 20px 26px 26px;
+  border-radius: 20px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px) saturate(130%); -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: 0 20px 70px rgba(0,0,0,.55), 0 0 60px color-mix(in srgb, var(--accent) 12%, transparent);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,.8,.2,1), visibility 0.5s;
+  scrollbar-width: none;
+}
+#more::-webkit-scrollbar { display: none; }
+#more.off { opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -44%) scale(.96); }
+
+.more-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 32px; margin-bottom: 18px; }
+#more-back { position: absolute; left: 0; }
+.more-head h2 { font-size: 1.1rem; font-weight: normal; text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent); }
+
+.chip {
+  height: 30px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.3);
+  color: var(--text); font-size: 0.62rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chip.on { background: color-mix(in srgb, var(--accent) 28%, transparent); border-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#more-items { margin-top: 12px; }
+#more-items .chip { height: 26px; font-size: 0.56rem; color: var(--muted); }
+#more-items .chip.on { color: var(--text); }
+
+#more-detail {
+  margin-top: 18px; padding: 16px; border-radius: 14px;
+  background: rgba(255,255,255,.05);
+  display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: start;
+}
+#more-detail.no-img { grid-template-columns: 1fr; }
+#more-img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: rgba(0,0,0,.35); }
+#more-img[hidden] { display: none; }
+#more-title { font-size: 1.15rem; font-weight: normal; line-height: 1.3; }
+#more-desc { margin-top: 12px; font-size: 0.72rem; line-height: 1.8; color: var(--muted); }
+
+@media (max-width: 640px) {
+  #more { padding: 16px 14px 20px; }
+  #more-detail { grid-template-columns: 1fr; }
+  #more-img { max-width: 220px; margin: 0 auto; }
+  .more-head h2 { font-size: 0.95rem; }
+}
+
+/* centered detail */
+#more-detail { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; text-align: center; }
+#more-img { width: 190px; flex: none; }
+.more-text { flex: 1 1 260px; max-width: 440px; }
+@media (max-width: 640px) { #more-img { width: min(220px, 70%); } }
+  </style>
 </head>
 <body>
   <div id="splash"><span id="splash-text">click to enter</span></div>
@@ -66,7 +143,7 @@
     <div id="more-items" class="chips"></div>
     <article id="more-detail">
       <img id="more-img" alt="" hidden />
-      <div>
+      <div class="more-text">
         <h3 id="more-title"></h3>
         <p id="more-desc"></p>
       </div>
@@ -91,8 +168,49 @@
     });
   </script>
 
-  <script src="config.js?v=5"></script>
+  <script src="config.js?v=6"></script>
   <script src="script.js?v=4"></script>
-  <script src="more.js?v=1"></script>
+  <script>
+(() => {
+  const C = window.CONFIG || {};
+  const data = C.interests || [];
+  const $ = (id) => document.getElementById(id);
+  const card = $("card"), more = $("more");
+  let ci = 0, ii = 0;
+
+  const chip = (label, on, fn) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (on ? " on" : "");
+    b.textContent = label;
+    b.addEventListener("click", fn);
+    return b;
+  };
+
+  function render() {
+    const cats = $("more-cats"), items = $("more-items");
+    cats.replaceChildren(); items.replaceChildren();
+    data.forEach((c, i) => cats.append(chip(c.category, i === ci, () => { ci = i; ii = 0; render(); })));
+    const list = (data[ci] && data[ci].items) || [];
+    list.forEach((it, i) => items.append(chip(it.title, i === ii, () => { ii = i; render(); })));
+
+    const it = list[ii];
+    const img = $("more-img");
+    $("more-title").textContent = it ? it.title : "nothing here yet";
+    $("more-desc").textContent = it ? it.desc || "" : "add interests in config.js";
+    img.onerror = () => { img.hidden = true; $("more-detail").classList.add("no-img"); };
+    img.hidden = !(it && it.image);
+    $("more-detail").classList.toggle("no-img", img.hidden);
+    if (!img.hidden) img.src = it.image;
+    img.alt = it ? it.title : "";
+  }
+
+  function open() { render(); card.classList.add("away"); more.classList.remove("off"); $("more-back").focus(); }
+  function close() { more.classList.add("off"); card.classList.remove("away"); $("more-btn").focus(); }
+
+  $("more-btn").addEventListener("click", open);
+  $("more-back").addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !more.classList.contains("off")) close(); });
+})();
+  </script>
 </body>
 </html>
