@@ -3,45 +3,39 @@
 // ============================================================
 window.CONFIG = {
   name: "furnam !",
-
-  // Bio lines cycle with a typewriter effect
-  bio: [
-    "the best oat.",
-    "love you all :)",
-    "thanks for visiting!"
-  ],
-
-  // Accent colour (glow, borders, particles)
+  bio: ["the best oat.", "love you all :)", "thanks for visiting!"],
   accent: "#f97316",
-
   splashText: "welcome!",
   volume: 0.3,
-  useBanner: false, // banner is no longer used in the new layout
-
-  // Shows "local time: ..." on the card. Leave "" to use the visitor's own time zone,
-  // or set e.g. "America/Chicago" to always show yours.
-  timeZone: "",
-
-  // Number shown in the views pill (counts up on load)
+  useBanner: false,
+  timeZone: "",          // "" = visitor's zone, or e.g. "America/Chicago"
   views: 7927,
+  discordId: "",         // Lanyard widget; "" hides it
+  particles: true,       // default background effect: embers (visitors can change it)
 
-  // Live Discord widget (uses the free Lanyard API).
-  // 1) Join https://discord.gg/lanyard  2) paste your numeric Discord user ID here.
-  // Leave "" to hide the widget.
-  discordId: "",
+  // Shown by the terminal's "about" command
+  about: "furnam. oat enthusiast, beastars fan, vr regular. thanks for stopping by.",
 
-  // Particle effect: "embers" floating up
-  particles: true,
-
-  // Links. "icon" is a Simple Icons slug (https://simpleicons.org)
-  links: [
-    { label: "Spotify",   url: "https://open.spotify.com/user/31lez5xyleoiud5hvbqgt5mgfwzq", icon: "spotify", iconOnly: true },
-    { label: "TikTok",    url: "https://tiktok.com/@c0smicc2",  icon: "tiktok",    iconOnly: true },
-    { label: "YouTube",   url: "https://youtube.com/@1dextorr", icon: "youtube",   iconOnly: true }
+  // Accent colour choices in Settings
+  themes: [
+    { n: "ember", c: "#f97316" }, { n: "toxic", c: "#22c55e" },
+    { n: "ice",   c: "#38bdf8" }, { n: "grape", c: "#a855f7" },
+    { n: "rose",  c: "#f43f5e" }, { n: "gold",  c: "#facc15" }
   ],
 
-  // "more" page. Each category becomes a tab; each item becomes a chip with an
-  // image + description. Put images in assets/interests/ (image is optional).
+  // Terminal "fortune" command
+  fortunes: [
+    "the oat provides.", "a wolf in vr is still a wolf.",
+    "you will find a very good oat today.", "legoshi believes in you.",
+    "the fox stole it. respect.", "touch grass, then come back."
+  ],
+
+  links: [
+    { label: "Spotify", url: "https://open.spotify.com/user/31lez5xyleoiud5hvbqgt5mgfwzq", icon: "spotify", iconOnly: true },
+    { label: "TikTok",  url: "https://tiktok.com/@c0smicc2",  icon: "tiktok",  iconOnly: true },
+    { label: "YouTube", url: "https://youtube.com/@1dextorr", icon: "youtube", iconOnly: true }
+  ],
+
   interests: [
     {
       category: "Movies/Shows",
